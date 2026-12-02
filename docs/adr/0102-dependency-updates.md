@@ -37,7 +37,7 @@ A weekly `renovate` workflow runs Renovate in the dev shell, with the `RENOVATE_
 
 Renovate opens each pull request, the CI gate decides, and Renovate merges nothing.
 
-**The template is a pinned input too.** The input `template` of `flake.nix` is the template that the repo came from, and `flake.lock` pins its commit. It is not a flake, so it adds no outputs. The weekly lock file maintenance proposes a newer commit like any other input. The `template-drift` check of tabkit then lists each shared file that differs from that commit, and the gate stays red until `just template-sync` copies them. The template lists its shared files in its own `template/shared.txt`, and the repo reads that list from the pinned commit.
+**The source repo is a pinned input too.** The input `template` of `flake.nix` is the repo that this repo was copied from, and `flake.lock` pins its commit. It is not a flake, so it adds no outputs. The weekly lock file maintenance proposes a newer commit like any other input. The `template-drift` check of tabkit then lists each shared file that differs from that commit, and the gate stays red until `just template-sync` copies them. The source repo lists its shared files in its own `template/shared.txt`, and this repo reads that list from the pinned commit.
 
 ## Consequences
 
@@ -49,5 +49,5 @@ Renovate opens each pull request, the CI gate decides, and Renovate merges nothi
 
 - Renovate proposes every update, and it merges nothing.
 - `flake.lock` changes only through Renovate or a commit that passes the gate.
-- The input `template` of `flake.nix` pins the template that the repo came from. A shared file that differs from the pinned commit fails the gate. `(CI: ci)`
-- A shared file changes only in the template, and reaches the repo through `just template-sync` after the pin moves.
+- The input `template` of `flake.nix` pins the source repo that this repo was copied from. A shared file that differs from the pinned commit fails the gate. `(CI: ci)`
+- A shared file changes only in the source repo, and reaches this repo through `just template-sync` after the pin moves.
