@@ -47,6 +47,9 @@
               ];
             };
             cargoLock.lockFile = ./Cargo.lock;
+            # rustls uses aws-lc-rs through ureq, and nixpkgs links aws-lc-sys to the aws-lc package.
+            nativeBuildInputs = [ pkgs.pkg-config ];
+            buildInputs = [ pkgs.aws-lc ];
             meta.mainProgram = "tabflow";
           };
         in
