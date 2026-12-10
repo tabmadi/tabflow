@@ -291,12 +291,12 @@
     "template": {
       "flake": false,
       "locked": {
-        "lastModified": 1796603494,
-        "narHash": "sha256-HYKgvvl+ajRLuB8r/g+CDRKZ6AsdfJzjFEW+fWCOe0M=",
+        "lastModified": 1796930905,
         "owner": "tabmadi",
         "repo": "github-project-template",
-        "rev": "d20abf1e8ee07f53039e0d5fbed29fb1886e74ea",
-        "type": "github"
+        "rev": "1082607cf24322974035f01c9e7c1eb0889cdbea",
+        "type": "github",
+        "narHash": "sha256-dVHlU9nCqzEWt7Bw4w+CazY5kwVyvKZqDS8g0Pz3ugs="
       },
       "original": {
         "owner": "tabmadi",
