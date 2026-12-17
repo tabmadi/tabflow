@@ -13,7 +13,7 @@ tabflow runs the work of AI coding agents and of a person in two places. The wor
 | `tabflow ready <ref>` | Moves an issue to Ready, when the person approves it |
 | `tabflow start <ref>` | Moves an issue to In progress |
 | `tabflow checkpoint <ref> <file>` | Adds a checkpoint comment from a file |
-| `tabflow ask <ref> <text> [when]` | Files a Todoist task that links the issue, and moves the issue to Waiting |
+| `tabflow ask <ref> <text> [when]` | Files a Todoist task that links the issue, due on `when` or today, and moves the issue to Waiting |
 | `tabflow attach <task> <file> [text]` | Attaches a file of 5 MB or less to a Todoist task |
 | `tabflow edit <task> <text> [when]` | Changes a Todoist task of the project. It refuses any other task |
 | `tabflow done <ref> [hash ...]` | Closes an issue with a comment of its commits, and moves it to Done |

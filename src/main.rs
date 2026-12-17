@@ -50,7 +50,7 @@ enum Cmd {
     Ask {
         issue: String,
         text: String,
-        /// A due date in the words of Todoist, such as `tomorrow 9am`
+        /// A due date in the words of Todoist, such as `tomorrow 9am`. Without it, the task is due today
         when: Option<String>,
     },
     /// Attach a file of 5 MB or less to a Todoist task, in a comment

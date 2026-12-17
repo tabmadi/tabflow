@@ -12,6 +12,9 @@ use crate::github::{self, Github, Item};
 use crate::refs::{self, Issue};
 use crate::todoist::{self, Todoist};
 
+/// The due date of a task that `ask` files with no `when`, in the words of Todoist.
+const DEFAULT_DUE: &str = "today";
+
 pub struct App {
     pub cfg: Config,
 }
@@ -233,7 +236,9 @@ impl App {
         let t = self.todoist()?;
         let project = t.require_project(&self.cfg.todoist.project)?;
         let mut body = todoist::task_body(text, &issue.url(), &project, &Self::label(issue)?);
-        self.due(&mut body, when);
+        // A task without a date drops out of the person's Today view, so a task with no `when` is due today.
+        let when = when.filter(|w| !w.is_empty()).unwrap_or(DEFAULT_DUE);
+        self.due(&mut body, Some(when));
         let created = t.post("/tasks", &body)?;
         let due = todoist::due(&created)
             .map(|d| format!(", due {d}"))

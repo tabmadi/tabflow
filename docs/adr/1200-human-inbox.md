@@ -33,7 +33,7 @@ Sources:
 
 **A task links an issue only by the exact URL.** The URL of issue 1 does not match the URL of issue 12.
 
-**A wait has a due date,** in the words of Todoist, such as `monday 9am`. No label marks a wait.
+**Every task has a due date,** in the words of Todoist, such as `monday 9am`. A task without a date drops out of the person's Today view and is forgotten. So `ask` with no `when` files a task due today. No label marks a wait.
 
 **An agent writes to the inbox only through tabflow:** `ask` files a task and moves the issue to Waiting, `attach` adds a file to a task, and `edit` changes a task. `edit` refuses a task outside the project, because that task is the person's own.
 
@@ -56,7 +56,7 @@ Sources:
 
 - An action of a person is one task in the configured Todoist project.
 - A task links its issue by the exact URL in its description, and a label names its repo.
-- A wait has a due date, never a label.
+- Every task of `ask` has a due date, and it is today when the agent gives no `when`. A wait has a due date, never a label.
 - An agent writes to the inbox only through `tabflow ask`, `tabflow attach`, and `tabflow edit`.
 - `tabflow edit` refuses a task outside the project.
 - An attachment is 5 MB or less, and tabflow checks it before it sends anything.

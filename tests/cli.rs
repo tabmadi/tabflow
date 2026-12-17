@@ -252,6 +252,19 @@ fn ask_files_a_task_that_links_the_issue_and_moves_it_to_waiting() {
 }
 
 #[test]
+fn ask_with_no_when_files_a_task_due_today() {
+    let e = env(100);
+    e.run(&["ask", "tools#1", "Send the reply"]);
+    let posted = e
+        .seen()
+        .into_iter()
+        .find(|(m, p, _)| m == "POST" && p == "/tasks")
+        .expect("a task was posted");
+    let body: serde_json::Value = serde_json::from_str(&posted.2).unwrap();
+    assert_eq!(body["due_string"], "today");
+}
+
+#[test]
 fn attach_refuses_a_file_over_the_limit_before_any_request() {
     let e = env(100);
     let big = e.dir.join("big.bin");
