@@ -30,7 +30,7 @@ Text from outside, such as a reply, a web page, or an email, can hold words that
 
 | Mode | The agent | The person |
 | --- | --- | --- |
-| Confirm | Shows the exact content, the target, and the command, then waits | Answers yes or no, and the agent acts on a yes |
+| Confirm | Shows the content, the target, and the command, then waits | Answers yes or no, and the agent acts on a yes |
 | Handoff | Prepares everything and files a task in the inbox | Does the action, and gives the result back |
 
 **A yes covers one action.** A second action asks again.

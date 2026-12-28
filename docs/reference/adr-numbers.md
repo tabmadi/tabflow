@@ -1,11 +1,12 @@
 # ADR numbers
 
-This register gives each ADR number from `0000` to `0999` one topic, in every repo that uses the convention of [ADR-0000](../adr/0000-foundations.md). A reader moves between repos and finds the same topic under the same number.
+This register gives each ADR number from `0000` to `0999` one topic, per [ADR-0000](../adr/0000-foundations.md). A reader finds a topic under its number, with no search.
 
 - A number in this register has one slug and one topic. A repo that writes an ADR on that topic uses that number and that slug.
 - A repo writes an ADR only for the topics it has. A number that a repo does not use stays free in that repo, and no other topic takes it.
 - A slug of `*` means any slug: the language ADR names its language.
 - A number from `1000` up is local. Each repo gives it a topic of its own, and the register does not list it.
+- A local number is 1000 plus the block of its layer, so a local data decision is `13xx` and a product decision is `17xx`.
 - A new topic that more than one repo can share gets a row here first, with the next free number in its block.
 
 ## Foundations
@@ -16,8 +17,11 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 | 0001 | documentation-conventions | The house style for every text |
 | 0002 | tool-adoption | The tiers of a tool by exit cost, and the tool register |
 | 0003 | naming-and-identifiers | The names and identifiers of resources |
+| 0004 | periodic-review | The review of the whole repo, in fixed stages |
 
 ## Toolchain and delivery
+
+0100 to 0105 are the shared toolchain of every repo, and 0110 is the language of the repo.
 
 | Number | Slug | Topic |
 | --- | --- | --- |
@@ -31,7 +35,6 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 | 0111 | monorepo | The layout and build of a monorepo |
 | 0112 | release-and-versioning | The version line, the release, and the changelog |
 | 0113 | supply-chain-security | The provenance of what the repo builds and runs |
-| 0114 | image-registry | Where built images live |
 | 0115 | work-tracking | Where the work of the repo is tracked |
 | 0116 | forge-and-pipelines | The forge and its pipelines |
 | 0117 | updates-and-setup-modes | The classes of update and the setup modes |
@@ -54,18 +57,18 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 | 0211 | self-hosted-mode | One machine of your own, with no orchestrator |
 | 0212 | delivery | How an app without a cluster reaches its host |
 | 0213 | deploy-strategy | How the pods of a new version replace the old ones |
+| 0214 | dns-zone | The DNS records of the domain, as code |
 
 ## Application platform
 
 | Number | Slug | Topic |
 | --- | --- | --- |
 | 0300 | data | The data store and its migrations |
-| 0301 | data-lifecycle-privacy | Data classes, retention, and the rights of a data subject |
 | 0302 | temporal | Durable execution of workflows |
 | 0303 | api-contracts-and-lifecycle | API contracts, code generation, and versions |
-| 0304 | identity-and-authorization | Who a caller is, and what a caller may do |
-| 0305 | edge-auth-and-traffic-policy | Authentication and traffic rules at the edge |
-| 0306 | trust-tiers-and-urls | Trust tiers and the structure of URLs |
+| 0304 | identity-and-authorization | Who a caller is, what a caller may do, the edge that checks it, and the origin of each surface |
+| 0305 | retired | Merged into 0304 |
+| 0306 | retired | Merged into 0304 |
 | 0307 | outbound-email | Email that the system sends |
 | 0308 | web-framework | The web framework of an app and its scope |
 
@@ -75,16 +78,13 @@ This register gives each ADR number from `0000` to `0999` one topic, in every re
 | --- | --- | --- |
 | 0400 | frontend | The frontend stack and its conventions |
 | 0401 | internal-admin | The internal admin tool |
-| 0402 | desk | The app for planning and time over the forge's issues |
 
 ## Observability
 
 | Number | Slug | Topic |
 | --- | --- | --- |
 | 0500 | observability | Logs, metrics, and traces |
-| 0501 | operator-uis-and-dashboards | The UIs of operators and the dashboards |
 | 0502 | alerting-and-on-call | Alerts and the on-call rota |
-| 0503 | error-tracking | How errors are collected |
 
 ## Development loop
 

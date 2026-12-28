@@ -1,7 +1,7 @@
 # ADR-1300: Configuration
 
 - **Status:** Accepted
-- **Related:** [ADR-0202](0202-secrets.md), [ADR-1000](1000-task-model.md), [ADR-1200](1200-human-inbox.md)
+- **Related:** [ADR-0202](0202-secrets.md)
 - **Decides:** One config file of the person names the board and the inbox, and the Todoist token never lives in a repo.
 
 ## Context

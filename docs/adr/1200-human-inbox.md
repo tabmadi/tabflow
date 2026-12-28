@@ -1,7 +1,6 @@
 # ADR-1200: Human inbox
 
 - **Status:** Accepted
-- **Related:** [ADR-1000](1000-task-model.md), [ADR-1100](1100-outward-actions.md)
 - **Decides:** An action of a person is a Todoist task in one project that links its issue, and an agent writes to it only through tabflow.
 
 ## Context
@@ -29,9 +28,9 @@ Sources:
 
 ## Decision
 
-**An action of a person is one task in one Todoist project.** The description holds the exact URL of its issue, and a label names its repo.
+**An action of a person is one task in one Todoist project.** The description holds the URL of its issue, and a label names its repo.
 
-**A task links an issue only by the exact URL.** The URL of issue 1 does not match the URL of issue 12.
+**A task links an issue only by its full URL.** The URL of issue 1 does not match the URL of issue 12.
 
 **Every task has a due date,** in the words of Todoist, such as `monday 9am`. A task without a date drops out of the person's Today view and is forgotten. So `ask` with no `when` files a task due today. No label marks a wait.
 
@@ -55,7 +54,7 @@ Sources:
 ## Rules
 
 - An action of a person is one task in the configured Todoist project.
-- A task links its issue by the exact URL in its description, and a label names its repo.
+- A task links its issue by the URL in its description, and a label names its repo.
 - Every task of `ask` has a due date, and it is today when the agent gives no `when`. A wait has a due date, never a label.
 - An agent writes to the inbox only through `tabflow ask`, `tabflow attach`, and `tabflow edit`.
 - `tabflow edit` refuses a task outside the project.

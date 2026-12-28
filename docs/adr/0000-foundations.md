@@ -1,6 +1,7 @@
 # ADR-0000: Foundations
 
 - **Status:** Accepted
+- **Related:** [ADR-0103](0103-tasks.md), [ADR-1000](1000-task-model.md), [ADR-1300](1300-configuration.md)
 - **Decides:** What this repo is, the recipe contract, the shape of an ADR and how it compares options, and the license.
 
 ## Context
