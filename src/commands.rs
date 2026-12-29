@@ -193,9 +193,7 @@ impl App {
         if !linked.is_empty() {
             println!("\n## Open Todoist tasks\n");
             for task in linked {
-                let due = todoist::due(&task)
-                    .map(|d| format!(", due {d}"))
-                    .unwrap_or_default();
+                let due = todoist::due(&task).map_or_default(|d| format!(", due {d}"));
                 println!(
                     "- {} {}{due}",
                     todoist::id(&task["id"]).unwrap_or_default(),
@@ -240,9 +238,7 @@ impl App {
         let when = when.filter(|w| !w.is_empty()).unwrap_or(DEFAULT_DUE);
         self.due(&mut body, Some(when));
         let created = t.post("/tasks", &body)?;
-        let due = todoist::due(&created)
-            .map(|d| format!(", due {d}"))
-            .unwrap_or_default();
+        let due = todoist::due(&created).map_or_default(|d| format!(", due {d}"));
         println!(
             "{} is in {}{due}: {}",
             todoist::id(&created["id"]).unwrap_or_default(),
@@ -289,9 +285,7 @@ impl App {
         let mut body = json!({ "content": text });
         self.due(&mut body, when);
         let updated = t.post(&format!("/tasks/{task}"), &body)?;
-        let due = todoist::due(&updated)
-            .map(|d| format!(", due {d}"))
-            .unwrap_or_default();
+        let due = todoist::due(&updated).map_or_default(|d| format!(", due {d}"));
         println!(
             "{task} is changed{due}: {}",
             updated["content"].as_str().unwrap_or("")
