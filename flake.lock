@@ -235,16 +235,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798715325,
-        "narHash": "sha256-wULVSatZWP5Ro1cTaDqig7hbHek8sBUPhG141B60u/k=",
+        "lastModified": 1798805212,
+        "narHash": "sha256-wZDcOAo2dPaDqGKiLvRktnjzTLVOY+XWzCej8V7QJjY=",
         "owner": "tabmadi",
         "repo": "tabkit",
-        "rev": "f9b04146acd9be43912e0ba5d902d19c80ffbeb7",
+        "rev": "90e09b897b61933d129ddcec8873fdbd049a3d26",
         "type": "github"
       },
       "original": {
         "owner": "tabmadi",
-        "ref": "v0.68.5",
+        "ref": "v0.68.6",
         "repo": "tabkit",
         "type": "github"
       }
@@ -252,11 +252,11 @@
     "template": {
       "flake": false,
       "locked": {
-        "lastModified": 1798245611,
-        "narHash": "sha256-MHWX8ljxYQ6gsWY9hYyWo7klcFV/1cmK17q9qRgub94=",
+        "lastModified": 1798805167,
+        "narHash": "sha256-an1j0XFKNZHuULrPz3PXM+Yk7AeJPYWYlm1ydNQp5cQ=",
         "owner": "tabmadi",
         "repo": "github-project-template",
-        "rev": "236cb994f9082ae47b958c583d78d533f74cc324",
+        "rev": "8b7573dc9fa3f8eeec861a5b409a628952c7ed39",
         "type": "github"
       },
       "original": {
