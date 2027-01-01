@@ -17,7 +17,7 @@ The tier is the exit cost: **1** is months, and it can touch user data. **2** is
 | --- | --- | --- | --- | --- | --- |
 | tabkit | the shared dev shell, hooks, checks, and custom rules | [0104](../adr/0104-formatters-and-linters.md) | Apache-2.0 | one maintainer | Review only, a script for each rule, Semgrep, ast-grep |
 | `just` | the task runner | [0103](../adr/0103-tasks.md) | CC0-1.0 | one maintainer | Make, Task, npm scripts, Flake apps, mise tasks, Earthly |
-| GitHub Actions | the CI gate | [0101](../adr/0101-source-control-and-ci.md) | proprietary service | GitHub | the pre-push hook only, a CI system outside the forge |
+| GitHub Actions | the quality gate | [0101](../adr/0101-source-control-and-ci.md) | proprietary service | GitHub | the pre-push hook only, a CI system outside the forge |
 | GitHub CLI | the board and the issues | [1000](../adr/1000-task-model.md) | MIT | GitHub | the GitHub GraphQL API directly, a GitHub library in Rust |
 | Todoist | the human inbox | [1200](../adr/1200-human-inbox.md) | proprietary service | Doist | GitHub issues as the inbox, a calendar, email to self |
 | Renovate | dependency updates | [0102](../adr/0102-dependency-updates.md) | AGPL-3.0 | Mend | by hand, Dependabot |
